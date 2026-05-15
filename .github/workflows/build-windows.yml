@@ -1,0 +1,28 @@
+name: Build Windows Executable
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run build.py
+        run: python build.py
+
+      - name: Upload Millionaire.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: Millionaire-Windows
+          path: |
+            Millionaire.exe
+            Millionaire-runtime/
